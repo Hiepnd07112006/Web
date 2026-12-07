@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | HIEP SHOES</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        .admin-wrap { max-width: 1260px; margin: 36px auto; padding: 0 5%; }
+        .admin-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 24px; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; margin-bottom: 28px; }
+        .stat-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 18px; padding: 20px; display: flex; align-items: center; gap: 16px; }
+        .stat-icon { width: 48px; height: 48px; border-radius: 14px; background: rgba(249, 115, 22, 0.14); color: #f97316; display: grid; place-items: center; font-size: 20px; }
+        .stat-info span { font-size: 12px; color: var(--text-muted); font-weight: 700; display: block; }
+        .stat-info strong { font-size: 22px; font-weight: 900; }
+
+        .admin-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+        .tab-btn { padding: 10px 16px; border-radius: 12px; border: 1px solid var(--border-color); background: var(--secondary-bg); color: var(--text-color); font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+        .tab-btn.active { background: var(--btn-primary-bg); color: var(--btn-primary-text); }
+
+        .admin-grid { display: grid; grid-template-columns: 350px 1fr; gap: 24px; align-items: start; }
+        @media (max-width: 920px) { .admin-grid { grid-template-columns: 1fr; } }
+        .panel { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 20px; padding: 22px; }
+        .panel-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+        .panel h3 { font-size: 17px; font-weight: 800; }
+        .search-sm { padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border-color); background: var(--secondary-bg); color: var(--text-color); font-size: 13px; outline: none; min-width: 210px; }
+
+        .f-group { margin-bottom: 12px; }
+        .f-group label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 5px; color: var(--text-muted); }
+        .f-group input, .f-group select, .f-group textarea { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border-color); background: var(--secondary-bg); color: var(--text-color); font-size: 13px; outline: none; }
+        .btn-row { display: flex; gap: 8px; margin-top: 14px; }
+        .btn-save-prod { flex: 1; padding: 11px; border-radius: 12px; border: none; background: #10b981; color: #fff; font-weight: 800; font-size: 13px; cursor: pointer; }
+        .btn-reset-form { padding: 11px 14px; border-radius: 12px; border: 1px solid var(--border-color); background: var(--secondary-bg); color: var(--text-color); font-weight: 700; font-size: 13px; cursor: pointer; }
+
+        .admin-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        .admin-table th, .admin-table td { padding: 11px 10px; border-bottom: 1px solid var(--border-color); text-align: left; vertical-align: middle; }
+        .admin-table th { font-size: 11px; text-transform: uppercase; color: var(--text-muted); }
+        .thumb-sm { width: 44px; height: 44px; object-fit: cover; border-radius: 8px; }
+        .act-btn { padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--secondary-bg); color: var(--text-color); font-size: 12px; font-weight: 700; cursor: pointer; margin-right: 4px; }
+        .act-btn.del { color: #ef4444; }
+        .role-pill { padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 800; text-transform: uppercase; }
+        .role-admin { background: rgba(249, 115, 22, 0.16); color: #f97316; }
+        .role-user { background: rgba(16, 185, 129, 0.15); color: #10b981; }
+        .section-view { display: none; }
+        .section-view.active { display: block; }
+
+        .order-detail-box { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 22px; width: 100%; max-width: 560px; padding: 28px; position: relative; max-height: 88vh; overflow-y: auto; }
+        .detail-row { display: flex; justify-content: space-between; font-size: 13px; padding: 6px 0; border-bottom: 1px dashed var(--border-color); }
+        .detail-item { display: flex; align-items: center; gap: 12px; padding: 10px; background: var(--secondary-bg); border-radius: 12px; margin-top: 10px; }
+        .detail-item img { width: 48px; height: 48px; border-radius: 8px; object-fit: cover; }
+        .msg-body-cell { max-width: 320px; white-space: pre-wrap; word-break: break-word; line-height: 1.45; }
+    </style>
+</head>
+<body>
+<header class="header">
+    <a href="index.html" class="logo">HIEP<span>SHOES</span></a>
+    <nav class="navbar">
+        <a href="index.html">Storefront</a>
+        <a href="contact.html">Contact Page</a>
+        <a href="profile.html">My Account</a>
+    </nav>
+    <div class="header-actions">
+        <button id="darkModeBtn" class="icon-btn" title="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
+        <button id="adminLogoutBtn" class="btn btn-outline" style="padding: 8px 16px; font-size: 12px;">Logout</button>
+    </div>
+</header>
+
+<main class="admin-wrap">
+    <div class="admin-top">
+        <div>
+            <p class="section-label">ADMIN WORKSPACE</p>
+            <h2 style="font-size: 28px; font-weight: 900;">HIEP SHOES Control Center</h2>
+        </div>
+        <button id="restoreDefaultBtn" class="act-btn" style="padding: 10px 14px;">
+            <i class="fa-solid fa-rotate-left"></i> Restore 36 Default Products
+        </button>
+    </div>
+
+    <!-- STATS CARDS -->
+    <section class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-sack-dollar"></i></div>
+            <div class="stat-info"><span>Total Revenue</span><strong id="statRevenue">$0.00</strong></div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-bag-shopping"></i></div>
+            <div class="stat-info"><span>Total Orders</span><strong id="statOrders">0</strong></div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-shoe-prints"></i></div>
+            <div class="stat-info"><span>Catalog Products</span><strong id="statProducts">0</strong></div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+            <div class="stat-info"><span>Registered Users</span><strong id="statUsers">0</strong></div>
+        </div>
+    </section>
+
+    <!-- TABS -->
+    <div class="admin-tabs">
+        <button class="tab-btn active" data-view="productsView"><i class="fa-solid fa-shoe-prints"></i> Products</button>
+        <button class="tab-btn" data-view="ordersView"><i class="fa-solid fa-box"></i> Orders</button>
+        <button class="tab-btn" data-view="usersView"><i class="fa-solid fa-user-shield"></i> Users</button>
+        <button class="tab-btn" data-view="promosView"><i class="fa-solid fa-ticket"></i> Promo Codes</button>
+        <button class="tab-btn" data-view="reviewsView"><i class="fa-solid fa-comments"></i> Reviews</button>
+        <button class="tab-btn" data-view="messagesView"><i class="fa-solid fa-envelope"></i> Messages (<span id="tabMsgCount">0</span>)</button>
+    </div>
+
+    <!-- 1. PRODUCTS TAB -->
+    <section id="productsView" class="section-view active">
+        <div class="admin-grid">
+            <form id="productForm" class="panel">
+                <h3 id="formTitle" style="margin-bottom: 14px;">Add New Sneaker</h3>
+                <input type="hidden" id="editProdId">
+                <div class="f-group">
+                    <label>Product Name *</label>
+                    <input type="text" id="prodName" required placeholder="Nike Air Max 90">
+                </div>
+                <div class="f-group">
+                    <label>Brand *</label>
+                    <select id="prodBrand">
+                        <option value="Nike">Nike</option>
+                        <option value="Adidas">Adidas</option>
+                        <option value="Jordan">Jordan</option>
+                        <option value="New Balance">New Balance</option>
+                        <option value="Puma">Puma</option>
+                        <option value="Converse">Converse</option>
+                    </select>
+                </div>
+                <div class="f-group">
+                    <label>Category *</label>
+                    <select id="prodCategory">
+                        <option value="running">running</option>
+                        <option value="sneakers">sneakers</option>
+                        <option value="basketball">basketball</option>
+                    </select>
+                </div>
+                <div class="f-group">
+                    <label>Price (USD) *</label>
+                    <input type="number" step="0.01" min="1" id="prodPrice" required placeholder="149.99">
+                </div>
+                <div class="f-group">
+                    <label>Badge (optional)</label>
+                    <input type="text" id="prodBadge" placeholder="NEW, HOT, -20%">
+                </div>
+                <div class="f-group">
+                    <label>Badge Style</label>
+                    <select id="prodBadgeType">
+                        <option value="">None</option>
+                        <option value="normal">Normal</option>
+                        <option value="sale">Sale (Red)</option>
+                    </select>
+                </div>
+                <div class="f-group">
+                    <label>Image URL *</label>
+                    <input type="url" id="prodImage" required placeholder="https://...">
+                </div>
+                <div class="f-group">
+                    <label>Description</label>
+                    <textarea id="prodDesc" rows="2" placeholder="Short product description..."></textarea>
+                </div>
+                <div class="btn-row">
+                    <button type="submit" class="btn-save-prod"><i class="fa-solid fa-floppy-disk"></i> Save Product</button>
+                    <button type="button" class="btn-reset-form" id="resetFormBtn">Clear</button>
+                </div>
+            </form>
+
+            <div class="panel" style="overflow-x: auto;">
+                <div class="panel-head">
+                    <h3>Products (<span id="adminProdCount">0</span>)</h3>
+                    <input type="text" id="adminProdSearch" class="search-sm" placeholder="Search name or brand...">
+                </div>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Name</th>
+                            <th>Brand / Cat</th>
+                            <th>Price</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminProductRows"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. ORDERS TAB -->
+    <section id="ordersView" class="section-view">
+        <div class="panel" style="overflow-x: auto;">
+            <div class="panel-head">
+                <h3>Customer Orders (<span id="adminOrderCount">0</span>)</h3>
+                <input type="text" id="adminOrderSearch" class="search-sm" placeholder="Search order ID or customer...">
+            </div>
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer</th>
+                        <th>Payment</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="adminOrderRows"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- 3. USERS TAB -->
+    <section id="usersView" class="section-view">
+        <div class="panel" style="overflow-x: auto;">
+            <div class="panel-head">
+                <h3>Registered Accounts (<span id="adminUserCount">0</span>)</h3>
+            </div>
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Full Name</th>
+                        <th>Email</th>
+                        <th>Phone / Address</th>
+                        <th>Role</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="adminUserRows"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- 4. PROMO CODES TAB -->
+    <section id="promosView" class="section-view">
+        <div class="admin-grid">
+            <form id="promoForm" class="panel">
+                <h3 style="margin-bottom: 14px;">Create Promo Code</h3>
+                <div class="f-group">
+                    <label>Code (uppercase) *</label>
+                    <input type="text" id="promoCodeInput" required placeholder="SALE30">
+                </div>
+                <div class="f-group">
+                    <label>Discount Percentage (1 - 90%) *</label>
+                    <input type="number" id="promoPercentInput" min="1" max="90" required placeholder="30">
+                </div>
+                <button type="submit" class="btn-save-prod" style="width: 100%;"><i class="fa-solid fa-plus"></i> Add Promo Code</button>
+            </form>
+
+            <div class="panel" style="overflow-x: auto;">
+                <div class="panel-head">
+                    <h3>Active Promo Codes (<span id="adminPromoCount">0</span>)</h3>
+                </div>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Code</th>
+                            <th>Discount</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminPromoRows"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. REVIEWS TAB -->
+    <section id="reviewsView" class="section-view">
+        <div class="panel" style="overflow-x: auto;">
+            <div class="panel-head">
+                <h3>Customer Product Reviews (<span id="adminReviewCount">0</span>)</h3>
+            </div>
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Customer</th>
+                        <th>Comment</th>
+                        <th>Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="adminReviewRows"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- 6. MESSAGES TAB -->
+    <section id="messagesView" class="section-view">
+        <div class="panel" style="overflow-x: auto;">
+            <div class="panel-head">
+                <h3>Contact Messages (<span id="adminMsgCount">0</span>)</h3>
+                <input type="text" id="adminMsgSearch" class="search-sm" placeholder="Search sender, email, topic...">
+            </div>
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Sender</th>
+                        <th>Contact Info</th>
+                        <th>Topic</th>
+                        <th>Message</th>
+                        <th>Time</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="adminMessageRows"></tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<!-- ORDER DETAILS MODAL -->
+<div class="modal" id="orderModal">
+    <div class="order-detail-box">
+        <button class="modal-close" id="closeOrderModal"><i class="fa-solid fa-xmark"></i></button>
+        <h3 style="font-size: 20px; font-weight: 900; margin-bottom: 14px;">Order Details</h3>
+        <div id="orderModalBody"></div>
+    </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+    const currentUser = JSON.parse(localStorage.getItem("hiep_current_user"));
+    if (!currentUser || currentUser.role !== "admin") {
+        window.location.href = "login.html";
+    }
+
+    const FALLBACK_PRODUCTS = [
+        { id: "p1", name: "Nike Air Max Pulse", brand: "Nike", category: "running", price: 149.99, badge: "NEW", badgeType: "normal", image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=85", desc: "Point-loaded Air cushioning delivers bounce and comfort." },
+        { id: "p2", name: "Adidas Campus 00s", brand: "Adidas", category: "sneakers", price: 119.99, badge: "-20%", badgeType: "sale", image: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=800&q=85", desc: "Skate-inspired proportions meet classic suede craftsmanship." },
+        { id: "p3", name: "Air Jordan 1 Retro High", brand: "Jordan", category: "basketball", price: 189.99, badge: "HOT", badgeType: "normal", image: "https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=800&q=85", desc: "Iconic high-top silhouette crafted with premium full-grain leather." },
+        { id: "p4", name: "New Balance 550 White", brand: "New Balance", category: "sneakers", price: 129.99, badge: "", badgeType: "", image: "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=800&q=85", desc: "A tribute to late-80s pro ballers with clean leather overlays." },
+        { id: "p5", name: "Nike Zoom Fly 5", brand: "Nike", category: "running", price: 159.99, badge: "NEW", badgeType: "normal", image: "https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=800&q=85", desc: "Bridge training runs and race day with ZoomX foam responsiveness." },
+        { id: "p6", name: "Nike Dunk High Panda", brand: "Nike", category: "basketball", price: 139.99, badge: "SALE", badgeType: "sale", image: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=800&q=85", desc: "Created for the hardwood and taken to the streets." },
+        { id: "p7", name: "Nike Air Force 1 '07", brand: "Nike", category: "sneakers", price: 115.00, badge: "BESTSELLER", badgeType: "normal", image: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=85", desc: "Blending stitched overlays with legendary all-day comfort." },
+        { id: "p8", name: "Adidas Ultraboost Light", brand: "Adidas", category: "running", price: 169.99, badge: "NEW", badgeType: "normal", image: "https://images.unsplash.com/photo-1587563871167-1ee9c731aefb?auto=format&fit=crop&w=800&q=85", desc: "Experience epic energy return with our lightest Boost midsole." },
+        { id: "p9", name: "Converse Chuck 70 High", brand: "Converse", category: "sneakers", price: 95.00, badge: "", badgeType: "", image: "https://images.unsplash.com/photo-1607522370275-f14206abe5d3?auto=format&fit=crop&w=800&q=85", desc: "Heavyweight canvas and OrthoLite cushioning elevate an icon." },
+        { id: "p10", name: "Puma RS-X Efekt", brand: "Puma", category: "sneakers", price: 110.00, badge: "-15%", badgeType: "sale", image: "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&w=800&q=85", desc: "Futuristic retro design combining angular overlays and plush cushioning." },
+        { id: "p11", name: "Jordan Jumpman MVP", brand: "Jordan", category: "basketball", price: 175.00, badge: "HOT", badgeType: "normal", image: "https://images.unsplash.com/photo-1579338559194-a162d19bf842?auto=format&fit=crop&w=800&q=85", desc: "Remixed elements celebrate championship heritage." },
+        { id: "p12", name: "New Balance Fresh Foam X", brand: "New Balance", category: "running", price: 154.99, badge: "", badgeType: "", image: "https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=800&q=85", desc: "Plush Fresh Foam X midsole paired with an engineered mesh upper." },
+        { id: "p13", name: "Nike Pegasus 40", brand: "Nike", category: "running", price: 135.00, badge: "NEW", badgeType: "normal", image: "https://i.pinimg.com/1200x/de/53/91/de5391fec200b20fbef26b933f69b524.jpg", desc: "Springy ride for every run, familiar fit and comfort." },
+        { id: "p14", name: "Adidas NMD_R1 V2", brand: "Adidas", category: "sneakers", price: 140.00, badge: "-10%", badgeType: "sale", image: "https://i.pinimg.com/1200x/64/13/34/641334653e0b6c4ae347efb2701ab42a.jpg", desc: "Progressive streetwear sneakers featuring energy-returning cushioning." },
+        { id: "p15", name: "Air Jordan XXXVIII Low", brand: "Jordan", category: "basketball", price: 195.00, badge: "HOT", badgeType: "normal", image: "https://images.unsplash.com/photo-1515955656352-a1fa3ffcd111?auto=format&fit=crop&w=800&q=85", desc: "Secure containment and low-to-the-ground court feel." },
+        { id: "p16", name: "New Balance 9060", brand: "New Balance", category: "sneakers", price: 159.99, badge: "TRENDING", badgeType: "normal", image: "https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=800&q=85", desc: "Y2K-inspired design blending futuristic aesthetics with classic comfort." },
+        { id: "p17", name: "Puma Suede Classic", brand: "Puma", category: "sneakers", price: 85.00, badge: "", badgeType: "", image: "https://images.unsplash.com/photo-1529810313688-44ea1c2d81d3?auto=format&fit=crop&w=800&q=85", desc: "The iconic sneaker that changes the game since 1968." },
+        { id: "p18", name: "Converse One Star Pro", brand: "Converse", category: "sneakers", price: 90.00, badge: "SALE", badgeType: "sale", image: "https://images.unsplash.com/photo-1597045566677-8cf032ed6634?auto=format&fit=crop&w=800&q=85", desc: "Durable suede built for skate and everyday urban exploration." },
+        { id: "p19", name: "Nike Blazer Mid '77", brand: "Nike", category: "sneakers", price: 105.00, badge: "CLASSIC", badgeType: "normal", image: "https://images.unsplash.com/photo-1518002171953-a080ee817e1f?auto=format&fit=crop&w=800&q=85", desc: "Vintage midsole finish for an old-school look and feel." },
+        { id: "p20", name: "Adidas Forum Low", brand: "Adidas", category: "basketball", price: 100.00, badge: "", badgeType: "", image: "https://i.pinimg.com/736x/99/21/76/992176e775eb7b233eec0de1ded5e633.jpg", desc: "B-ball icon from 1984 dominating hardwood and pavement alike." },
+        { id: "p21", name: "Jordan Tatum 2", brand: "Jordan", category: "basketball", price: 125.00, badge: "NEW", badgeType: "normal", image: "https://i.pinimg.com/1200x/82/83/58/8283585de38eb718b213edbac926dd37.jpg", desc: "Lightweight mobility designed for elite performance." },
+        { id: "p22", name: "New Balance 327", brand: "New Balance", category: "running", price: 100.00, badge: "-25%", badgeType: "sale", image: "https://images.unsplash.com/photo-1587563871167-1ee9c731aefb?auto=format&fit=crop&w=800&q=85", desc: "Bold styling inspired by 70s running shoes with modern twists." },
+        { id: "p23", name: "Puma Fast-R Nitro Elite", brand: "Puma", category: "running", price: 220.00, badge: "PRO", badgeType: "normal", image: "https://i.pinimg.com/736x/0d/ba/e8/0dbae83db8357a69f0914b8c89e577dc.jpg", desc: "Marathon racing shoe packed with explosive energy return." },
+        { id: "p24", name: "Converse Run Star Hike", brand: "Converse", category: "sneakers", price: 110.00, badge: "HOT", badgeType: "normal", image: "https://i.pinimg.com/736x/56/5e/dd/565edd89ffd06074ef39bba2e5b85b5e.jpg", desc: "Platform sneaker featuring a chunky serrated rubber sole." },
+        { id: "p25", name: "Nike Metcon 9", brand: "Nike", category: "running", price: 150.00, badge: "FIT", badgeType: "normal", image: "https://i.pinimg.com/1200x/d1/03/b0/d103b0ceb55cf8852b4f3a6b81b19d3f.jpg", desc: "Ultimate stability and durability for heavy lifting and cross-training." },
+        { id: "p26", name: "Adidas Stan Smith Lux", brand: "Adidas", category: "sneakers", price: 130.00, badge: "PREMIUM", badgeType: "normal", image: "https://i.pinimg.com/1200x/a2/43/aa/a243aac77c0438d1bc7002b57648c078.jpg", desc: "Refined leather craftsmanship elevating a timeless court classic." },
+        { id: "p27", name: "Air Jordan 4 Retro", brand: "Jordan", category: "basketball", price: 210.00, badge: "LIMITED", badgeType: "sale", image: "https://i.pinimg.com/736x/50/83/1c/50831cdc3447c6a75149b90ea4cb5fe6.jpg", desc: "Legendary heritage style with visible Air cushioning units." },
+        { id: "p28", name: "New Balance 990v6", brand: "New Balance", category: "running", price: 199.99, badge: "ICON", badgeType: "normal", image: "https://i.pinimg.com/1200x/75/65/56/7565560af170c26b6fc2f53ad690f9cc.jpg", desc: "High-performance comfort meets iconic heritage grey styling." },
+        { id: "p29", name: "Puma Deviate Nitro 2", brand: "Puma", category: "running", price: 160.00, badge: "NEW", badgeType: "normal", image: "https://i.pinimg.com/736x/40/0f/d5/400fd5a1970c573af4f7ba55ba99702e.jpg", desc: "Maximum cushioning and carbon plate propulsion for speed." },
+        { id: "p30", name: "Converse Weapon CX", brand: "Converse", category: "basketball", price: 120.00, badge: "", badgeType: "", image: "https://i.pinimg.com/1200x/b2/6c/5d/b26c5d3d5d1e07e1950bf09d9a756cc4.jpg", desc: "Basketball archive classic re-engineered with CX foam comfort." },
+        { id: "p31", name: "Nike Air VaporMax Plus", brand: "Nike", category: "sneakers", price: 210.00, badge: "HOT", badgeType: "normal", image: "https://i.pinimg.com/736x/a8/d3/9b/a8d39bcb8a9df601c4acb6f28e2c0595.jpg", desc: "Futuristic Air cushioning delivering a weightless floating sensation." },
+        { id: "p32", name: "Adidas Superstar XLG", brand: "Adidas", category: "sneakers", price: 110.00, badge: "", badgeType: "", image: "https://i.pinimg.com/1200x/02/b4/7e/02b47ea837a56bd0991cd6892300be2e.jpg", desc: "The shell-toe legend scaled up with bold proportions." },
+        { id: "p33", name: "Jordan Zion 3", brand: "Jordan", category: "basketball", price: 140.00, badge: "PRO", badgeType: "normal", image: "https://i.pinimg.com/736x/28/27/28/2827289fbc656022426cacfb1947e746.jpg", desc: "Designed for explosive power on the court with optimal lockdown." },
+        { id: "p34", name: "New Balance 2002R", brand: "New Balance", category: "sneakers", price: 145.00, badge: "TRENDING", badgeType: "normal", image: "https://i.pinimg.com/1200x/62/f7/1f/62f71f79aa9f6e303dcc96bd66ce05a2.jpg", desc: "Refined retro runner look packed with high-end cushioning tech." },
+        { id: "p35", name: "Puma MB.03", brand: "Puma", category: "basketball", price: 125.00, badge: "HOT", badgeType: "normal", image: "https://i.pinimg.com/736x/72/4d/f4/724df411b0aed1c61143fa7db0116fec.jpg", desc: "Out-of-this-world design inspired by LaMelo Ball's dynamic play." },
+        { id: "p36", name: "Converse All Star BB Shift", brand: "Converse", category: "basketball", price: 100.00, badge: "SALE", badgeType: "sale", image: "https://i.pinimg.com/1200x/c0/e7/0c/c0e70cec83c88a34e16fb10199946d57.jpg", desc: "Two-way basketball shoes built for quick cuts and energy return." }
+    ];
+
+    if (!localStorage.getItem("hiep_products")) {
+        localStorage.setItem("hiep_products", JSON.stringify(FALLBACK_PRODUCTS));
+    }
+    if (!localStorage.getItem("hiep_promos")) {
+        localStorage.setItem("hiep_promos", JSON.stringify([{ code: "HIEP20", percent: 20 }]));
+    }
+
+    const darkModeBtn = document.getElementById("darkModeBtn");
+    function applyTheme(isDark) {
+        document.body.classList.toggle("dark", isDark);
+        const icon = darkModeBtn.querySelector("i");
+        if (icon) icon.className = isDark ? "fa-solid fa-sun" : "fa-solid fa-moon";
+    }
+    applyTheme(localStorage.getItem("hiep_dark_mode") === "true");
+    darkModeBtn.addEventListener("click", () => {
+        const isDark = !document.body.classList.contains("dark");
+        localStorage.setItem("hiep_dark_mode", isDark);
+        applyTheme(isDark);
+    });
+
+    function showToast(msg) {
+        const container = document.getElementById("toastContainer");
+        const t = document.createElement("div");
+        t.className = "toast";
+        t.innerHTML = `<i class="fa-solid fa-circle-check"></i> <span>${msg}</span>`;
+        container.appendChild(t);
+        setTimeout(() => t.remove(), 2400);
+    }
+
+    function updateMessageBadges() {
+        const msgs = JSON.parse(localStorage.getItem("hiep_contacts")) || [];
+        document.getElementById("tabMsgCount").textContent = msgs.length;
+        const adminMsgCount = document.getElementById("adminMsgCount");
+        if (adminMsgCount) adminMsgCount.textContent = msgs.length;
+    }
+
+    function updateStats() {
+        const products = JSON.parse(localStorage.getItem("hiep_products")) || [];
+        const orders = JSON.parse(localStorage.getItem("hiep_orders")) || [];
+        const users = JSON.parse(localStorage.getItem("hiep_users")) || [];
+        const revenue = orders
+            .filter(o => o.status !== "Cancelled")
+            .reduce((sum, o) => sum + Number(o.total || 0), 0);
+
+        document.getElementById("statRevenue").textContent = "$" + revenue.toFixed(2);
+        document.getElementById("statOrders").textContent = orders.length;
+        document.getElementById("statProducts").textContent = products.length;
+        document.getElementById("statUsers").textContent = users.length;
+        updateMessageBadges();
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+            document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+            document.querySelectorAll(".section-view").forEach(v => v.classList.remove("active"));
+            btn.classList.add("active");
+            document.getElementById(btn.dataset.view).classList.add("active");
+
+            if (btn.dataset.view === "ordersView") renderOrdersTable();
+            if (btn.dataset.view === "usersView") renderUsersTable();
+            if (btn.dataset.view === "promosView") renderPromosTable();
+            if (btn.dataset.view === "reviewsView") renderReviewsTable();
+            if (btn.dataset.view === "messagesView") renderMessagesTable();
+        });
+    });
+
+    /* ================= 1. PRODUCTS ================= */
+    function getProducts() {
+        return JSON.parse(localStorage.getItem("hiep_products")) || [];
+    }
+    function saveProducts(list) {
+        localStorage.setItem("hiep_products", JSON.stringify(list));
+        updateStats();
+    }
+
+    function renderProductsTable() {
+        const kw = document.getElementById("adminProdSearch").value.toLowerCase().trim();
+        const list = getProducts().filter(p =>
+            p.name.toLowerCase().includes(kw) || p.brand.toLowerCase().includes(kw)
+        );
+        document.getElementById("adminProdCount").textContent = list.length;
+        const tbody = document.getElementById("adminProductRows");
+        tbody.innerHTML = list.map(p => `
+            <tr>
+                <td><img class="thumb-sm" src="${p.image}" alt="${p.name}"></td>
+                <td><strong>${p.name}</strong><br><small style="color:var(--text-muted)">${p.badge || ""}</small></td>
+                <td>${p.brand} &bull; ${p.category}</td>
+                <td><strong>$${Number(p.price).toFixed(2)}</strong></td>
+                <td>
+                    <button class="act-btn" onclick="editProduct('${p.id}')"><i class="fa-solid fa-pen"></i> Edit</button>
+                    <button class="act-btn del" onclick="deleteProduct('${p.id}')"><i class="fa-solid fa-trash"></i></button>
+                </td>
+            </tr>
+        `).join("");
+    }
+
+    document.getElementById("adminProdSearch").addEventListener("input", renderProductsTable);
+
+    window.editProduct = function(id) {
+        const p = getProducts().find(item => item.id === id);
+        if (!p) return;
+        document.getElementById("formTitle").textContent = "Edit Sneaker";
+        document.getElementById("editProdId").value = p.id;
+        document.getElementById("prodName").value = p.name;
+        document.getElementById("prodBrand").value = p.brand;
+        document.getElementById("prodCategory").value = p.category;
+        document.getElementById("prodPrice").value = p.price;
+        document.getElementById("prodBadge").value = p.badge || "";
+        document.getElementById("prodBadgeType").value = p.badge ? (p.badgeType || "normal") : "";
+        document.getElementById("prodImage").value = p.image;
+        document.getElementById("prodDesc").value = p.desc || "";
+    };
+
+    window.deleteProduct = function(id) {
+        const updated = getProducts().filter(item => item.id !== id);
+        saveProducts(updated);
+        renderProductsTable();
+        showToast("Product removed.");
+    };
+
+    function resetForm() {
+        document.getElementById("formTitle").textContent = "Add New Sneaker";
+        document.getElementById("productForm").reset();
+        document.getElementById("editProdId").value = "";
+    }
+    document.getElementById("resetFormBtn").addEventListener("click", resetForm);
+
+    document.getElementById("productForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const editId = document.getElementById("editProdId").value;
+        const badgeText = document.getElementById("prodBadge").value.trim();
+        const badgeTypeVal = badgeText ? (document.getElementById("prodBadgeType").value || "normal") : "";
+
+        const payload = {
+            id: editId || ("p_" + Date.now()),
+            name: document.getElementById("prodName").value.trim(),
+            brand: document.getElementById("prodBrand").value,
+            category: document.getElementById("prodCategory").value,
+            price: parseFloat(document.getElementById("prodPrice").value),
+            badge: badgeText,
+            badgeType: badgeTypeVal,
+            image: document.getElementById("prodImage").value.trim(),
+            desc: document.getElementById("prodDesc").value.trim() || "Everyday comfort and modern style."
+        };
+
+        const list = getProducts();
+        if (editId) {
+            const idx = list.findIndex(item => item.id === editId);
+            if (idx > -1) list[idx] = payload;
+            showToast("Product updated!");
+        } else {
+            list.unshift(payload);
+            showToast("New product added!");
+        }
+
+        saveProducts(list);
+        renderProductsTable();
+        resetForm();
+    });
+
+    document.getElementById("restoreDefaultBtn").addEventListener("click", () => {
+        saveProducts(FALLBACK_PRODUCTS);
+        renderProductsTable();
+        showToast("Restored 36 default products!");
+    });
+
+    /* ================= 2. ORDERS ================= */
+    function renderOrdersTable() {
+        const kw = document.getElementById("adminOrderSearch").value.toLowerCase().trim();
+        const allOrders = JSON.parse(localStorage.getItem("hiep_orders")) || [];
+        const filtered = allOrders
+            .map((o, idx) => ({ ...o, _idx: idx }))
+            .filter(o =>
+                String(o.orderId).toLowerCase().includes(kw) ||
+                String(o.userName || o.userEmail).toLowerCase().includes(kw)
+            )
+            .reverse();
+
+        document.getElementById("adminOrderCount").textContent = filtered.length;
+        const tbody = document.getElementById("adminOrderRows");
+        if (filtered.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--text-muted)">No orders found.</td></tr>`;
+            return;
+        }
+        tbody.innerHTML = filtered.map(o => `
+            <tr>
+                <td><strong>#${o.orderId}</strong><br><small style="color:var(--text-muted)">${o.date}</small></td>
+                <td>${o.userName || o.userEmail}<br><small style="color:var(--text-muted)">${o.phone || ""}</small></td>
+                <td>${o.paymentMethod || "COD"}</td>
+                <td><strong>$${Number(o.total).toFixed(2)}</strong></td>
+                <td>
+                    <select onchange="updateOrderStatus(${o._idx}, this.value)" style="padding:6px 10px;border-radius:8px;border:1px solid var(--border-color);background:var(--secondary-bg);color:var(--text-color);">
+                        ${["Processing", "Shipping", "Completed", "Cancelled"].map(st =>
+                            `<option value="${st}" ${(o.status || "Processing") === st ? "selected" : ""}>${st}</option>`
+                        ).join("")}
+                    </select>
+                </td>
+                <td>
+                    <button class="act-btn" onclick="viewOrderDetails(${o._idx})"><i class="fa-solid fa-eye"></i> View</button>
+                    <button class="act-btn del" onclick="deleteOrder(${o._idx})"><i class="fa-solid fa-trash"></i></button>
+                </td>
+            </tr>
+        `).join("");
+    }
+
+    document.getElementById("adminOrderSearch").addEventListener("input", renderOrdersTable);
+
+    window.updateOrderStatus = function(index, status) {
+        const orders = JSON.parse(localStorage.getItem("hiep_orders")) || [];
+        if (!orders[index]) return;
+        orders[index].status = status;
+        localStorage.setItem("hiep_orders", JSON.stringify(orders));
+        updateStats();
+        showToast(`Order #${orders[index].orderId} -> ${status}`);
+    };
+
+    window.viewOrderDetails = function(index) {
+        const orders = JSON.parse(localStorage.getItem("hiep_orders")) || [];
+        const o = orders[index];
+        if (!o) return;
+        document.getElementById("orderModalBody").innerHTML = `
+            <div class="detail-row"><span>Order ID</span><strong>#${o.orderId}</strong></div>
+            <div class="detail-row"><span>Customer</span><strong>${o.userName || o.userEmail}</strong></div>
+            <div class="detail-row"><span>Email</span><span>${o.userEmail}</span></div>
+            <div class="detail-row"><span>Phone</span><span>${o.phone || "N/A"}</span></div>
+            <div class="detail-row"><span>Address</span><span>${o.address || "N/A"}</span></div>
+            <div class="detail-row"><span>Payment</span><strong>${o.paymentMethod || "COD"}</strong></div>
+            <div class="detail-row"><span>Status</span><strong>${o.status || "Processing"}</strong></div>
+            <div style="margin-top: 14px;">
+                <strong style="font-size: 13px;">Items (${o.items.length})</strong>
+                ${o.items.map(it => `
+                    <div class="detail-item">
+                        <img src="${it.image}" alt="${it.name}">
+                        <div style="flex:1">
+                            <div style="font-weight:700;font-size:13px;">${it.name}</div>
+                            <small style="color:var(--text-muted)">Size: ${it.size} &bull; Qty: ${it.quantity} x $${Number(it.price).toFixed(2)}</small>
+                        </div>
+                        <strong>$${(it.price * it.quantity).toFixed(2)}</strong>
+                    </div>
+                `).join("")}
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-top:16px;padding-top:12px;border-top:1px solid var(--border-color);font-size:16px;">
+                <strong>Total</strong>
+                <strong>$${Number(o.total).toFixed(2)}</strong>
+            </div>
+        `;
+        document.getElementById("orderModal").classList.add("active");
+    };
+
+    document.getElementById("closeOrderModal").addEventListener("click", () => {
+        document.getElementById("orderModal").classList.remove("active");
+    });
+
+    window.deleteOrder = function(index) {
+        const orders = JSON.parse(localStorage.getItem("hiep_orders")) || [];
+        orders.splice(index, 1);
+        localStorage.setItem("hiep_orders", JSON.stringify(orders));
+        renderOrdersTable();
+        updateStats();
+        showToast("Order deleted.");
+    };
+
+    /* ================= 3. USERS ================= */
+    function renderUsersTable() {
+        const users = JSON.parse(localStorage.getItem("hiep_users")) || [];
+        const activeSession = JSON.parse(localStorage.getItem("hiep_current_user")) || {};
+        document.getElementById("adminUserCount").textContent = users.length;
+        const tbody = document.getElementById("adminUserRows");
+
+        if (users.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--text-muted)">No accounts found.</td></tr>`;
+            return;
+        }
+
+        tbody.innerHTML = users.map((u, idx) => {
+            const role = u.role || "user";
+            const isCurrentSession = activeSession.email && u.email === activeSession.email;
+            return `
+                <tr>
+                    <td><strong>${u.fullname || "Unnamed"}</strong></td>
+                    <td>${u.email}</td>
+                    <td>${u.phone || "-"}<br><small style="color:var(--text-muted)">${u.address || ""}</small></td>
+                    <td><span class="role-pill ${role === "admin" ? "role-admin" : "role-user"}">${role}</span></td>
+                    <td>
+                        <button class="act-btn" onclick="toggleUserRole(${idx})">
+                            ${role === "admin" ? "Set User" : "Make Admin"}
+                        </button>
+                        ${isCurrentSession ? "" : `
+                            <button class="act-btn del" onclick="deleteUser(${idx})"><i class="fa-solid fa-trash"></i></button>
+                        `}
+                    </td>
+                </tr>
+            `;
+        }).join("");
+    }
+
+    window.toggleUserRole = function(index) {
+        const users = JSON.parse(localStorage.getItem("hiep_users")) || [];
+        if (!users[index]) return;
+
+        const nextRole = users[index].role === "admin" ? "user" : "admin";
+        users[index].role = nextRole;
+        localStorage.setItem("hiep_users", JSON.stringify(users));
+
+        const activeSession = JSON.parse(localStorage.getItem("hiep_current_user"));
+        if (activeSession && activeSession.email === users[index].email) {
+            activeSession.role = nextRole;
+            localStorage.setItem("hiep_current_user", JSON.stringify(activeSession));
+        }
+
+        renderUsersTable();
+        showToast(`${users[index].email} is now "${nextRole}".`);
+    };
+
+    window.deleteUser = function(index) {
+        const users = JSON.parse(localStorage.getItem("hiep_users")) || [];
+        const activeSession = JSON.parse(localStorage.getItem("hiep_current_user"));
+        if (activeSession && users[index] && users[index].email === activeSession.email) {
+            showToast("Cannot delete currently logged-in account.");
+            return;
+        }
+        users.splice(index, 1);
+        localStorage.setItem("hiep_users", JSON.stringify(users));
+        renderUsersTable();
+        updateStats();
+        showToast("Account removed.");
+    };
+
+    /* ================= 4. PROMO CODES ================= */
+    function renderPromosTable() {
+        const promos = JSON.parse(localStorage.getItem("hiep_promos")) || [];
+        document.getElementById("adminPromoCount").textContent = promos.length;
+        const tbody = document.getElementById("adminPromoRows");
+        tbody.innerHTML = promos.map((p, idx) => `
+            <tr>
+                <td><strong>${p.code}</strong></td>
+                <td>${p.percent}% OFF</td>
+                <td><button class="act-btn del" onclick="deletePromo(${idx})"><i class="fa-solid fa-trash"></i> Remove</button></td>
+            </tr>
+        `).join("");
+    }
+
+    document.getElementById("promoForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const code = document.getElementById("promoCodeInput").value.trim().toUpperCase();
+        const percent = parseInt(document.getElementById("promoPercentInput").value, 10);
+        if (!code || isNaN(percent) || percent < 1 || percent > 90) return;
+
+        const promos = JSON.parse(localStorage.getItem("hiep_promos")) || [];
+        const existingIdx = promos.findIndex(p => p.code === code);
+        if (existingIdx > -1) promos[existingIdx].percent = percent;
+        else promos.push({ code, percent });
+
+        localStorage.setItem("hiep_promos", JSON.stringify(promos));
+        document.getElementById("promoForm").reset();
+        renderPromosTable();
+        showToast(`Promo code ${code} (${percent}% OFF) saved!`);
+    });
+
+    window.deletePromo = function(index) {
+        const promos = JSON.parse(localStorage.getItem("hiep_promos")) || [];
+        promos.splice(index, 1);
+        localStorage.setItem("hiep_promos", JSON.stringify(promos));
+        renderPromosTable();
+        showToast("Promo code deleted.");
+    };
+
+    /* ================= 5. REVIEWS ================= */
+    function renderReviewsTable() {
+        const allReviews = JSON.parse(localStorage.getItem("hiep_reviews")) || {};
+        const products = getProducts();
+        const rows = [];
+
+        Object.keys(allReviews).forEach(prodId => {
+            const prod = products.find(p => p.id === prodId);
+            const prodName = prod ? prod.name : prodId;
+            allReviews[prodId].forEach((rev, revIdx) => {
+                rows.push({ prodId, revIdx, prodName, ...rev });
+            });
+        });
+
+        document.getElementById("adminReviewCount").textContent = rows.length;
+        const tbody = document.getElementById("adminReviewRows");
+        if (rows.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--text-muted)">No custom reviews yet.</td></tr>`;
+            return;
+        }
+        tbody.innerHTML = rows.map(r => `
+            <tr>
+                <td><strong>${r.prodName}</strong></td>
+                <td>${r.name}</td>
+                <td>${r.comment}</td>
+                <td>${r.date || ""}</td>
+                <td><button class="act-btn del" onclick="deleteReview('${r.prodId}', ${r.revIdx})"><i class="fa-solid fa-trash"></i></button></td>
+            </tr>
+        `).join("");
+    }
+
+    window.deleteReview = function(prodId, revIdx) {
+        const allReviews = JSON.parse(localStorage.getItem("hiep_reviews")) || {};
+        if (!allReviews[prodId]) return;
+        allReviews[prodId].splice(revIdx, 1);
+        localStorage.setItem("hiep_reviews", JSON.stringify(allReviews));
+        renderReviewsTable();
+        showToast("Review removed.");
+    };
+
+    /* ================= 6. CONTACT MESSAGES (hiep_contacts) ================= */
+    function renderMessagesTable() {
+        const kw = document.getElementById("adminMsgSearch").value.toLowerCase().trim();
+        const messages = JSON.parse(localStorage.getItem("hiep_contacts")) || [];
+        const filtered = messages.filter(m =>
+            String(m.name || "").toLowerCase().includes(kw) ||
+            String(m.email || "").toLowerCase().includes(kw) ||
+            String(m.topic || "").toLowerCase().includes(kw) ||
+            String(m.message || "").toLowerCase().includes(kw)
+        );
+
+        updateMessageBadges();
+        document.getElementById("adminMsgCount").textContent = filtered.length;
+        document.getElementById("adminMessageRows").innerHTML = filtered.map(m => `
+            <tr>
+                <td><strong>${m.name}</strong></td>
+                <td>${m.email}<br><small style="color:var(--text-muted)">${m.phone || "-"}</small></td>
+                <td><span class="role-pill role-user">${m.topic || "General"}</span></td>
+                <td class="msg-body-cell">${m.message}</td>
+                <td><small style="color:var(--text-muted)">${m.createdAt || ""}</small></td>
+                <td>
+                    <button class="act-btn del" onclick="deleteMessage('${m.id}')" title="Delete message">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                </td>
+            </tr>
+        `).join("") || `<tr><td colspan="6" style="text-align:center;color:var(--text-muted)">No contact messages found.</td></tr>`;
+    }
+
+    document.getElementById("adminMsgSearch").addEventListener("input", renderMessagesTable);
+
+    window.deleteMessage = function(id) {
+        const updated = (JSON.parse(localStorage.getItem("hiep_contacts")) || []).filter(m => m.id !== id);
+        localStorage.setItem("hiep_contacts", JSON.stringify(updated));
+        renderMessagesTable();
+        showToast("Message deleted.");
+    };
+
+    document.getElementById("adminLogoutBtn").addEventListener("click", () => {
+        localStorage.removeItem("hiep_current_user");
+        window.location.href = "index.html";
+    });
+
+    updateStats();
+    renderProductsTable();
+</script>
+</body>
+</html>

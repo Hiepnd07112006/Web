@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | HIEP SHOES</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        .contact-wrap { max-width: 1180px; margin: 40px auto 70px; padding: 0 5%; }
+        .contact-head { margin-bottom: 30px; }
+        .contact-head h2 { font-size: 30px; font-weight: 900; margin-top: 6px; }
+        .contact-head p { color: var(--text-muted); margin-top: 8px; font-size: 14px; }
+
+        .contact-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 26px; align-items: start; }
+        @media (max-width: 880px) { .contact-grid { grid-template-columns: 1fr; } }
+
+        .contact-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 20px; padding: 24px; }
+        .contact-card h3 { font-size: 18px; font-weight: 800; margin-bottom: 16px; }
+
+        .info-list { display: flex; flex-direction: column; gap: 14px; }
+        .info-item { display: flex; align-items: flex-start; gap: 14px; padding: 14px; border-radius: 14px; background: var(--secondary-bg); }
+        .info-icon { width: 42px; height: 42px; border-radius: 12px; background: rgba(249, 115, 22, 0.14); color: #f97316; display: grid; place-items: center; font-size: 17px; flex-shrink: 0; }
+        .info-item strong { display: block; font-size: 13px; font-weight: 800; margin-bottom: 3px; }
+        .info-item span, .info-item small { display: block; font-size: 13px; color: var(--text-muted); }
+
+        .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        @media (max-width: 600px) { .form-row-2 { grid-template-columns: 1fr; } }
+        .f-group { margin-bottom: 14px; }
+        .f-group label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 6px; color: var(--text-muted); }
+        .f-group input, .f-group select, .f-group textarea {
+            width: 100%; padding: 11px 14px; border-radius: 12px;
+            border: 1px solid var(--border-color); background: var(--secondary-bg);
+            color: var(--text-color); font-size: 13px; font-family: inherit; outline: none;
+        }
+        .f-group input:focus, .f-group select:focus, .f-group textarea:focus { border-color: #f97316; }
+
+        .btn-submit-contact {
+            width: 100%; padding: 12px 18px; border-radius: 12px; border: none;
+            background: var(--btn-primary-bg); color: var(--btn-primary-text);
+            font-size: 14px; font-weight: 800; cursor: pointer;
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        }
+        .sent-banner {
+            margin-top: 16px; padding: 14px 16px; border-radius: 12px;
+            background: rgba(16, 185, 129, 0.14); color: #10b981;
+            font-size: 13px; font-weight: 700; display: none;
+        }
+        .sent-banner.active { display: block; }
+    </style>
+</head>
+<body>
+<header class="header">
+    <a href="index.html" class="logo">HIEP<span>SHOES</span></a>
+    <nav class="navbar">
+        <a href="index.html">Home</a>
+        <a href="index.html#shop">Shop</a>
+        <a href="cart.html">Cart (<span id="navCartCount">0</span>)</a>
+        <a href="contact.html" class="active">Contact</a>
+    </nav>
+    <div class="header-actions">
+        <button id="darkModeBtn" class="icon-btn" title="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
+        <a href="profile.html" class="icon-btn" title="My Account"><i class="fa-regular fa-user"></i></a>
+    </div>
+</header>
+
+<main class="contact-wrap">
+    <div class="contact-head">
+        <p class="section-label">CUSTOMER SUPPORT</p>
+        <h2>Get in Touch with HIEP SHOES</h2>
+        <p>Have a question about sneaker sizing, order status, returns, or custom requests? Send us a message and our team will respond promptly.</p>
+    </div>
+
+    <div class="contact-grid">
+        <div class="contact-card">
+            <h3>Store Information</h3>
+            <div class="info-list">
+                <div class="info-item">
+                    <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+                    <div>
+                        <strong>Flagship Store</strong>
+                        <span>Hanoi, Vietnam</span>
+                        <small>Open daily: 08:30 AM – 09:30 PM</small>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
+                    <div>
+                        <strong>Hotline & Support</strong>
+                        <span>+84 900 000 000</span>
+                        <small>Fast assistance for orders & sizing</small>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
+                    <div>
+                        <strong>Email</strong>
+                        <span>support@hiepshoes.com</span>
+                        <small>Business & partnership inquiries</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <form id="contactForm" class="contact-card">
+            <h3>Send a Message</h3>
+            <div class="form-row-2">
+                <div class="f-group">
+                    <label for="contactName">Full Name *</label>
+                    <input type="text" id="contactName" required placeholder="Nguyen Duc Hiep">
+                </div>
+                <div class="f-group">
+                    <label for="contactEmail">Email Address *</label>
+                    <input type="email" id="contactEmail" required placeholder="customer@example.com">
+                </div>
+            </div>
+            <div class="form-row-2">
+                <div class="f-group">
+                    <label for="contactPhone">Phone Number</label>
+                    <input type="tel" id="contactPhone" placeholder="09xx xxx xxx">
+                </div>
+                <div class="f-group">
+                    <label for="contactTopic">Topic</label>
+                    <select id="contactTopic">
+                        <option value="Order Support">Order Support</option>
+                        <option value="Size & Fit Advice">Size & Fit Advice</option>
+                        <option value="Returns & Exchanges">Returns & Exchanges</option>
+                        <option value="General Inquiry">General Inquiry</option>
+                    </select>
+                </div>
+            </div>
+            <div class="f-group">
+                <label for="contactMessage">Message *</label>
+                <textarea id="contactMessage" rows="4" required placeholder="Tell us how we can help you..."></textarea>
+            </div>
+            <button type="submit" class="btn-submit-contact">
+                <i class="fa-solid fa-paper-plane"></i> Send Message
+            </button>
+            <div id="contactSentBanner" class="sent-banner">
+                <i class="fa-solid fa-circle-check"></i> Your message has been received. We will get back to you soon!
+            </div>
+        </form>
+    </div>
+</main>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+    const darkModeBtn = document.getElementById("darkModeBtn");
+    function applyTheme(isDark) {
+        document.body.classList.toggle("dark", isDark);
+        const icon = darkModeBtn.querySelector("i");
+        if (icon) icon.className = isDark ? "fa-solid fa-sun" : "fa-solid fa-moon";
+    }
+    applyTheme(localStorage.getItem("hiep_dark_mode") === "true");
+    darkModeBtn.addEventListener("click", () => {
+        const isDark = !document.body.classList.contains("dark");
+        localStorage.setItem("hiep_dark_mode", isDark);
+        applyTheme(isDark);
+    });
+
+    function updateCartBadge() {
+        const cart = JSON.parse(localStorage.getItem("hiep_cart")) || [];
+        const total = cart.reduce((sum, item) => sum + Number(item.quantity || 1), 0);
+        const badge = document.getElementById("navCartCount");
+        if (badge) badge.textContent = total;
+    }
+    updateCartBadge();
+
+    const currentUser = JSON.parse(localStorage.getItem("hiep_current_user"));
+    if (currentUser) {
+        const nameEl = document.getElementById("contactName");
+        const emailEl = document.getElementById("contactEmail");
+        const phoneEl = document.getElementById("contactPhone");
+        if (nameEl && !nameEl.value && currentUser.fullname) nameEl.value = currentUser.fullname;
+        if (emailEl && !emailEl.value && currentUser.email) emailEl.value = currentUser.email;
+        if (phoneEl && !phoneEl.value && currentUser.phone) phoneEl.value = currentUser.phone;
+    }
+
+    function showToast(msg) {
+        const container = document.getElementById("toastContainer");
+        if (!container) return;
+        const t = document.createElement("div");
+        t.className = "toast";
+        t.innerHTML = `<i class="fa-solid fa-circle-check"></i> <span>${msg}</span>`;
+        container.appendChild(t);
+        setTimeout(() => t.remove(), 2600);
+    }
+
+    document.getElementById("contactForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const entry = {
+            id: "msg_" + Date.now(),
+            name: document.getElementById("contactName").value.trim(),
+            email: document.getElementById("contactEmail").value.trim(),
+            phone: document.getElementById("contactPhone").value.trim(),
+            topic: document.getElementById("contactTopic").value,
+            message: document.getElementById("contactMessage").value.trim(),
+            createdAt: new Date().toLocaleString()
+        };
+
+        const messages = JSON.parse(localStorage.getItem("hiep_contacts")) || [];
+        messages.unshift(entry);
+        localStorage.setItem("hiep_contacts", JSON.stringify(messages));
+
+        document.getElementById("contactMessage").value = "";
+        document.getElementById("contactSentBanner").classList.add("active");
+        showToast("Message sent successfully!");
+    });
+</script>
+</body>
+</html>

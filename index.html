@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HIEP SHOES | Step Into Your Style</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+    <a href="index.html" class="logo">HIEP<span>SHOES</span></a>
+    <nav class="navbar">
+        <a href="index.html">Home</a>
+        <a href="#shop">Shop</a>
+        <a href="#categories">Categories</a>
+        <a href="#sale">Sale</a>
+        <a href="#about">About</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+    <div class="header-actions">
+        <button id="searchBtn" class="icon-btn" title="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <button id="darkModeBtn" class="icon-btn" title="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
+        <button id="wishlistBtn" class="icon-btn badge-btn" title="Wishlist"><i class="fa-regular fa-heart"></i><span id="wishlistCount">0</span></button>
+        
+        <!-- Nút giỏ hàng chuyển thẳng sang trang cart.html -->
+        <a href="cart.html" class="cart-btn" title="Shopping Cart">
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span id="cartCount">0</span>
+        </a>
+        
+        <div class="user-menu-wrapper" id="userMenuWrapper">
+            <button id="userBtn" class="icon-btn" title="Account"><i class="fa-regular fa-user"></i></button>
+            <div class="user-dropdown" id="userDropdown">
+                <div class="user-dropdown-info">
+                    <strong id="dropdownUserName">User Name</strong>
+                    <small id="dropdownUserEmail">user@email.com</small>
+                </div>
+                <a href="profile.html" class="logout-item" style="color: var(--text-color); margin-bottom: 4px;">
+                    <i class="fa-solid fa-user-gear"></i> My Account & Orders
+                </a>
+                <button id="logoutBtn" class="logout-item"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- SEARCH -->
+<div class="search-box" id="searchBox">
+    <div class="search-inner">
+        <input type="text" id="searchInput" placeholder="Search sneakers by name or brand...">
+        <button id="closeSearch"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <p class="hero-small">NEW COLLECTION 2026</p>
+        <h1>STEP INTO<br><span>YOUR STYLE.</span></h1>
+        <p class="hero-description">Discover premium sneakers designed for comfort, performance and everyday style.</p>
+        <div class="hero-buttons">
+            <a href="#shop" class="btn btn-primary">Shop Now <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="#categories" class="btn btn-outline">Explore Collection</a>
+        </div>
+    </div>
+    <div class="hero-image">
+        <div class="hero-circle"></div>
+        <img src="https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=1000&q=85" alt="Sneaker">
+        <div class="floating-card">
+            <span class="tag-trending"><i class="fa-solid fa-fire"></i> Trending</span>
+            <strong>Air Jordan 1 High</strong>
+            <p>$189.99</p>
+        </div>
+    </div>
+</section>
+
+<!-- BRANDS -->
+<section class="brands">
+    <button class="brand-item active" data-brand="all">ALL BRANDS</button>
+    <button class="brand-item" data-brand="Nike">NIKE</button>
+    <button class="brand-item" data-brand="Adidas">ADIDAS</button>
+    <button class="brand-item" data-brand="Jordan">JORDAN</button>
+    <button class="brand-item" data-brand="New Balance">NEW BALANCE</button>
+    <button class="brand-item" data-brand="Puma">PUMA</button>
+    <button class="brand-item" data-brand="Converse">CONVERSE</button>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section" id="categories">
+    <div class="section-heading">
+        <div>
+            <p class="section-label">EXPLORE</p>
+            <h2>Shop by Category</h2>
+        </div>
+        <p class="sub-text">Find the perfect pair for every moment.</p>
+    </div>
+    <div class="category-grid">
+        <div class="category-card category-running" data-cat-link="running">
+            <div class="category-content"><span>01</span><h3>Running</h3><a href="#shop">Shop Collection <i class="fa-solid fa-arrow-right"></i></a></div>
+        </div>
+        <div class="category-card category-sneakers" data-cat-link="sneakers">
+            <div class="category-content"><span>02</span><h3>Sneakers</h3><a href="#shop">Shop Collection <i class="fa-solid fa-arrow-right"></i></a></div>
+        </div>
+        <div class="category-card category-basketball" data-cat-link="basketball">
+            <div class="category-content"><span>03</span><h3>Basketball</h3><a href="#shop">Shop Collection <i class="fa-solid fa-arrow-right"></i></a></div>
+        </div>
+    </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="section products-section" id="shop">
+    <div class="section-heading">
+        <div>
+            <p class="section-label">OUR COLLECTION (<span id="productCountLabel">12</span> ITEMS)</p>
+            <h2>Popular Sneakers</h2>
+        </div>
+        <div class="shop-controls">
+            <div class="filter-buttons">
+                <button class="filter active" data-filter="all">All</button>
+                <button class="filter" data-filter="running">Running</button>
+                <button class="filter" data-filter="sneakers">Sneakers</button>
+                <button class="filter" data-filter="basketball">Basketball</button>
+            </div>
+            <select id="sortSelect" class="sort-select">
+                <option value="default">Sort by: Featured</option>
+                <option value="low-high">Price: Low to High</option>
+                <option value="high-low">Price: High to Low</option>
+            </select>
+        </div>
+    </div>
+    <div class="product-grid" id="productGrid"></div>
+</section>
+
+<!-- PROMOTION -->
+<section class="promotion" id="sale">
+    <div class="promotion-content">
+        <p>LIMITED TIME OFFER • USE CODE: <strong>HIEP20</strong></p>
+        <h2>UP TO <span>40% OFF</span></h2>
+        <p>Upgrade your sneaker collection before the sale ends.</p>
+        <a href="#shop" class="btn btn-light">Shop Sale <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+    <div class="feature"><i class="fa-solid fa-truck-fast"></i><div><h3>Free Shipping</h3><p>For orders over $100</p></div></div>
+    <div class="feature"><i class="fa-solid fa-rotate-left"></i><div><h3>Easy Returns</h3><p>30-day return policy</p></div></div>
+    <div class="feature"><i class="fa-solid fa-shield-halved"></i><div><h3>Secure Payment</h3><p>100% secure checkout</p></div></div>
+    <div class="feature"><i class="fa-solid fa-headset"></i><div><h3>24/7 Support</h3><p>We're here to help</p></div></div>
+</section>
+
+<!-- FOOTER -->
+<footer id="about">
+    <div class="footer-container">
+        <div class="footer-about">
+            <div class="logo">HIEP<span>SHOES</span></div>
+            <p>Premium sneakers for people who want to move differently.</p>
+            <div class="socials">
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+                <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+            </div>
+        </div>
+        <div class="footer-column"><h4>Shop</h4><a href="#shop">All Shoes</a><a href="#shop">Running</a><a href="#shop">Sneakers</a><a href="#shop">Basketball</a><a href="#sale">Sale</a></div>
+        <div class="footer-column"><h4>Help</h4><a href="#">Shipping</a><a href="#">Returns</a><a href="#">Size Guide</a><a href="#">FAQ</a><a href="contact.html">Contact</a></div>
+        <div class="footer-column newsletter">
+            <h4>Stay Updated</h4>
+            <p>Subscribe for new releases and exclusive offers.</p>
+            <div class="email-box"><input type="email" id="newsletterInput" placeholder="Your email"><button id="newsletterBtn"><i class="fa-solid fa-arrow-right"></i></button></div>
+        </div>
+    </div>
+    <div class="copyright"><p>© 2026 HIEP SHOES. All rights reserved.</p><div><a href="#">Privacy</a><a href="#">Terms</a></div></div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+
+<!-- WISHLIST SIDEBAR -->
+<aside class="sidebar" id="wishlistSidebar">
+    <div class="sidebar-header"><h2>Your Wishlist</h2><button class="close-sidebar" id="closeWishlist"><i class="fa-solid fa-xmark"></i></button></div>
+    <div class="sidebar-items" id="wishlistItems"></div>
+</aside>
+
+<!-- PRODUCT MODAL -->
+<div class="modal" id="productModal">
+    <div class="modal-content">
+        <button class="modal-close" id="closeModal"><i class="fa-solid fa-xmark"></i></button>
+        <div class="modal-image"><img id="modalImage" src="" alt="Product"></div>
+        <div class="modal-info">
+            <p class="product-category" id="modalCategory">Sneakers</p>
+            <h2 id="modalName">Product Name</h2>
+            <div class="rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><span>4.9 (128 reviews)</span></div>
+            <h3 id="modalPrice">$129.99</h3>
+            <p class="modal-description" id="modalDesc">Designed for everyday comfort and modern style.</p>
+            <div class="size-selection">
+                <h4>Select Size (EU)</h4>
+                <div class="sizes" id="modalSizes">
+                    <button data-size="39">39</button><button data-size="40">40</button><button data-size="41" class="selected">41</button><button data-size="42">42</button><button data-size="43">43</button><button data-size="44">44</button>
+                </div>
+            </div>
+            <button class="modal-add-cart" id="modalAddCart">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+<script src="js/store.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/auth-ui.js"></script>
+<script src="js/product-modal.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

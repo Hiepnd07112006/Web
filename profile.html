@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account | HIEP SHOES</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        .profile-container { max-width: 1100px; margin: 50px auto; padding: 0 6%; display: grid; grid-template-columns: 280px 1fr; gap: 35px; }
+        @media (max-width: 850px) { .profile-container { grid-template-columns: 1fr; } }
+        .profile-sidebar { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 20px; padding: 25px; height: fit-content; }
+        .profile-avatar { width: 64px; height: 64px; border-radius: 50%; background: var(--btn-primary-bg); color: var(--btn-primary-text); display: grid; place-items: center; font-size: 24px; font-weight: 800; margin-bottom: 15px; }
+        .profile-sidebar h3 { font-size: 18px; font-weight: 800; margin-bottom: 4px; }
+        .profile-sidebar p { font-size: 13px; color: var(--text-muted); margin-bottom: 20px; word-break: break-all; }
+        .profile-nav { display: flex; flex-direction: column; gap: 8px; }
+        .profile-tab-btn { text-align: left; padding: 12px 16px; border-radius: 12px; font-size: 14px; font-weight: 600; color: var(--text-muted); display: flex; align-items: center; gap: 10px; transition: 0.25s; background: transparent; border: none; cursor: pointer; text-decoration: none; }
+        .profile-tab-btn:hover, .profile-tab-btn.active { background: var(--secondary-bg); color: var(--text-color); font-weight: 700; }
+        .profile-content { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 20px; padding: 35px; }
+        .profile-section { display: none; }
+        .profile-section.active { display: block; }
+        .profile-section h2 { font-size: 24px; font-weight: 800; margin-bottom: 8px; }
+        .profile-section > p { font-size: 13px; color: var(--text-muted); margin-bottom: 25px; }
+        .form-grid { display: grid; gap: 18px; max-width: 480px; }
+        .input-group label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 6px; }
+        .input-group input { width: 100%; padding: 12px 15px; border-radius: 10px; border: 1px solid var(--border-color); background: var(--secondary-bg); color: var(--text-color); font-size: 14px; outline: none; }
+        .input-group input:disabled { opacity: 0.6; cursor: not-allowed; }
+        .btn-save { padding: 13px 28px; background: var(--btn-primary-bg); color: var(--btn-primary-text); font-weight: 700; border-radius: 30px; font-size: 14px; width: fit-content; transition: 0.25s; border: none; cursor: pointer; }
+        .btn-save:hover { opacity: 0.85; }
+        .order-card { border: 1px solid var(--border-color); border-radius: 16px; padding: 20px; margin-bottom: 20px; background: var(--secondary-bg); }
+        .order-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--border-color); flex-wrap: wrap; gap: 10px; }
+        .order-id { font-weight: 800; font-size: 15px; }
+        .order-date { font-size: 12px; color: var(--text-muted); }
+        .order-status { background: rgba(16, 185, 129, 0.15); color: #10b981; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+        .order-items-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 15px; }
+        .order-item-row { display: flex; align-items: center; gap: 12px; }
+        .order-item-row img { width: 52px; height: 52px; border-radius: 10px; object-fit: cover; }
+        .order-item-details { flex: 1; }
+        .order-item-details h4 { font-size: 14px; font-weight: 700; }
+        .order-item-details span { font-size: 12px; color: var(--text-muted); }
+        .order-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px dashed var(--border-color); font-size: 14px; flex-wrap: wrap; gap: 10px; }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <a href="index.html" class="logo">HIEP<span>SHOES</span></a>
+    <nav class="navbar">
+        <a href="index.html">Home</a>
+        <a href="index.html#shop">Shop</a>
+        <a href="cart.html">Cart</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+    <div class="header-actions">
+        <button id="darkModeBtn" class="icon-btn" title="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
+        <a href="index.html" class="btn btn-outline" style="padding: 10px 20px; font-size: 13px;">
+            <i class="fa-solid fa-arrow-left"></i> Back to Shop
+        </a>
+    </div>
+</header>
+
+<main class="profile-container">
+    <aside class="profile-sidebar">
+        <div class="profile-avatar" id="avatarInitial">U</div>
+        <h3 id="sidebarName">User Name</h3>
+        <p id="sidebarEmail">user@example.com</p>
+        
+        <nav class="profile-nav" id="profileNav">
+            <button class="profile-tab-btn active" data-target="ordersSection">
+                <i class="fa-solid fa-receipt"></i> Order History
+            </button>
+            <button class="profile-tab-btn" data-target="infoSection">
+                <i class="fa-regular fa-id-card"></i> Edit Profile
+            </button>
+            <button class="profile-tab-btn" data-target="passwordSection">
+                <i class="fa-solid fa-lock"></i> Change Password
+            </button>
+            <button class="profile-tab-btn" id="profileLogoutBtn" style="color: #ff4d4d; margin-top: 10px;">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </button>
+        </nav>
+    </aside>
+
+    <section class="profile-content">
+        <div id="ordersSection" class="profile-section active">
+            <h2>Order History & Transactions</h2>
+            <p>View your completed purchases and payment receipts.</p>
+            <div id="ordersList"></div>
+        </div>
+
+        <div id="infoSection" class="profile-section">
+            <h2>Personal Information</h2>
+            <p>Update your display name and contact details.</p>
+            <form id="updateProfileForm" class="form-grid">
+                <div class="input-group">
+                    <label>Email Address (Cannot be changed)</label>
+                    <input type="email" id="editEmail" disabled>
+                </div>
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" id="editName" required>
+                </div>
+                <div class="input-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="editPhone" placeholder="09xx xxx xxx">
+                </div>
+                <div class="input-group">
+                    <label>Shipping Address</label>
+                    <input type="text" id="editAddress" placeholder="Hanoi, Vietnam">
+                </div>
+                <button type="submit" class="btn-save">Save Changes</button>
+            </form>
+        </div>
+
+        <div id="passwordSection" class="profile-section">
+            <h2>Change Password</h2>
+            <p>Ensure your account is using a strong password.</p>
+            <form id="changePasswordForm" class="form-grid">
+                <div class="input-group">
+                    <label>Current Password</label>
+                    <input type="password" id="oldPassword" placeholder="••••••••" required>
+                </div>
+                <div class="input-group">
+                    <label>New Password (min. 6 characters)</label>
+                    <input type="password" id="newPassword" placeholder="••••••••" required>
+                </div>
+                <div class="input-group">
+                    <label>Confirm New Password</label>
+                    <input type="password" id="confirmPassword" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-save">Update Password</button>
+            </form>
+        </div>
+    </section>
+</main>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+    let currentUser = JSON.parse(localStorage.getItem("hiep_current_user"));
+    if (!currentUser) {
+        window.location.href = "login.html";
+    }
+
+    if (currentUser && currentUser.role === "admin") {
+        const adminLink = document.createElement("a");
+        adminLink.href = "admin.html";
+        adminLink.className = "profile-tab-btn";
+        adminLink.style.color = "#f97316";
+        adminLink.innerHTML = `<i class="fa-solid fa-shield-halved"></i> Admin Panel`;
+        document.getElementById("profileNav").insertBefore(adminLink, document.getElementById("profileLogoutBtn"));
+    }
+
+    const darkModeBtn = document.getElementById("darkModeBtn");
+    function applyTheme(isDark) {
+        const icon = darkModeBtn.querySelector("i");
+        if (isDark) {
+            document.body.classList.add("dark");
+            icon.classList.replace("fa-moon", "fa-sun");
+        } else {
+            document.body.classList.remove("dark");
+            icon.classList.replace("fa-sun", "fa-moon");
+        }
+    }
+    applyTheme(localStorage.getItem("hiep_dark_mode") === "true");
+    darkModeBtn.addEventListener("click", () => {
+        const isDark = !document.body.classList.contains("dark");
+        localStorage.setItem("hiep_dark_mode", isDark);
+        applyTheme(isDark);
+    });
+
+    function showToast(message, iconClass = "fa-circle-check") {
+        const container = document.getElementById("toastContainer");
+        const toast = document.createElement("div");
+        toast.className = "toast";
+        toast.innerHTML = `<i class="fa-solid ${iconClass}"></i> <span>${message}</span>`;
+        container.appendChild(toast);
+        setTimeout(() => toast.remove(), 2600);
+    }
+
+    function loadUserInfo() {
+        if (!currentUser) return;
+        document.getElementById("sidebarName").textContent = currentUser.fullname;
+        document.getElementById("sidebarEmail").textContent = currentUser.email;
+        document.getElementById("avatarInitial").textContent = currentUser.fullname.charAt(0).toUpperCase();
+        document.getElementById("editEmail").value = currentUser.email;
+        document.getElementById("editName").value = currentUser.fullname;
+        document.getElementById("editPhone").value = currentUser.phone || "";
+        document.getElementById("editAddress").value = currentUser.address || "";
+    }
+    loadUserInfo();
+
+    document.querySelectorAll(".profile-tab-btn[data-target]").forEach(btn => {
+        btn.addEventListener("click", () => {
+            document.querySelectorAll(".profile-tab-btn").forEach(b => b.classList.remove("active"));
+            document.querySelectorAll(".profile-section").forEach(s => s.classList.remove("active"));
+            btn.classList.add("active");
+            document.getElementById(btn.dataset.target).classList.add("active");
+        });
+    });
+
+    document.getElementById("updateProfileForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        currentUser.fullname = document.getElementById("editName").value.trim();
+        currentUser.phone = document.getElementById("editPhone").value.trim();
+        currentUser.address = document.getElementById("editAddress").value.trim();
+
+        let users = JSON.parse(localStorage.getItem("hiep_users")) || [];
+        const idx = users.findIndex(u => u.email === currentUser.email);
+        if (idx > -1) {
+            users[idx] = currentUser;
+            localStorage.setItem("hiep_users", JSON.stringify(users));
+        }
+        localStorage.setItem("hiep_current_user", JSON.stringify(currentUser));
+        loadUserInfo();
+        showToast("Profile updated successfully!");
+    });
+
+    document.getElementById("changePasswordForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const oldPass = document.getElementById("oldPassword").value;
+        const newPass = document.getElementById("newPassword").value;
+        const confirmPass = document.getElementById("confirmPassword").value;
+
+        if (oldPass !== currentUser.password) {
+            showToast("Current password is incorrect!", "fa-circle-exclamation");
+            return;
+        }
+        if (newPass.length < 6) {
+            showToast("New password must be at least 6 characters.", "fa-circle-exclamation");
+            return;
+        }
+        if (newPass !== confirmPass) {
+            showToast("New passwords do not match!", "fa-circle-exclamation");
+            return;
+        }
+
+        currentUser.password = newPass;
+        let users = JSON.parse(localStorage.getItem("hiep_users")) || [];
+        const idx = users.findIndex(u => u.email === currentUser.email);
+        if (idx > -1) {
+            users[idx].password = newPass;
+            localStorage.setItem("hiep_users", JSON.stringify(users));
+        }
+        localStorage.setItem("hiep_current_user", JSON.stringify(currentUser));
+        document.getElementById("changePasswordForm").reset();
+        showToast("Password changed successfully!");
+    });
+
+    function renderOrders() {
+        const allOrders = JSON.parse(localStorage.getItem("hiep_orders")) || [];
+        const myOrders = allOrders.filter(o => o.userEmail === currentUser.email).reverse();
+        const ordersListEl = document.getElementById("ordersList");
+
+        if (myOrders.length === 0) {
+            ordersListEl.innerHTML = `<div class="empty-state" style="margin: 40px 0;"><i class="fa-solid fa-box-open"></i><p>You haven't placed any orders yet.</p></div>`;
+            return;
+        }
+
+        ordersListEl.innerHTML = myOrders.map(order => `
+            <div class="order-card">
+                <div class="order-header">
+                    <div>
+                        <span class="order-id">Order #${order.orderId}</span>
+                        <div class="order-date"><i class="fa-regular fa-clock"></i> ${order.date}</div>
+                    </div>
+                    <span class="order-status"><i class="fa-solid fa-check"></i> ${order.status || "Completed"}</span>
+                </div>
+                <div class="order-items-list">
+                    ${order.items.map(item => `
+                        <div class="order-item-row">
+                            <img src="${item.image}" alt="${item.name}">
+                            <div class="order-item-details">
+                                <h4>${item.name}</h4>
+                                <span>Size: ${item.size} • Qty: ${item.quantity} × $${Number(item.price).toFixed(2)}</span>
+                            </div>
+                            <strong>$${(item.price * item.quantity).toFixed(2)}</strong>
+                        </div>
+                    `).join("")}
+                </div>
+                <div class="order-footer">
+                    <span>Payment Method: <strong>${order.paymentMethod || "COD"}</strong></span>
+                    <span>Total Paid: <strong style="font-size: 16px;">$${Number(order.total).toFixed(2)}</strong></span>
+                </div>
+            </div>
+        `).join("");
+    }
+    renderOrders();
+
+    document.getElementById("profileLogoutBtn").addEventListener("click", () => {
+        localStorage.removeItem("hiep_current_user");
+        window.location.href = "index.html";
+    });
+</script>
+</body>
+</html>

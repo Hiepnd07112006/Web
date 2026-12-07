@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In | HIEP SHOES</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: "Inter", sans-serif; background: #f2f2f0; color: #111; display: grid; place-items: center; min-height: 100vh; padding: 20px; }
+        .auth-container { background: #ffffff; width: 100%; max-width: 420px; padding: 40px 35px; border-radius: 22px; box-shadow: 0 20px 40px rgba(0,0,0,0.08); border: 1px solid #e5e5e5; }
+        .logo { font-size: 24px; font-weight: 900; letter-spacing: -1px; text-align: center; margin-bottom: 25px; }
+        .logo span { color: #666; }
+        h2 { font-size: 24px; font-weight: 800; margin-bottom: 6px; }
+        .subtitle { font-size: 13px; color: #666; margin-bottom: 25px; }
+        .input-group { margin-bottom: 18px; }
+        .input-group label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 6px; }
+        .input-group input { width: 100%; padding: 12px 15px; border-radius: 10px; border: 1px solid #e5e5e5; background: #f9f9f9; font-size: 14px; outline: none; transition: 0.25s; }
+        .input-group input:focus { border-color: #111; background: #fff; }
+        .btn-submit { width: 100%; padding: 14px; background: #111; color: #fff; font-weight: 700; border-radius: 30px; border: none; cursor: pointer; transition: 0.3s; margin-top: 10px; }
+        .btn-submit:hover { opacity: 0.85; }
+        .auth-link { text-align: center; margin-top: 20px; font-size: 13px; color: #666; }
+        .auth-link a { color: #111; font-weight: 700; text-decoration: underline; }
+        .toast { position: fixed; bottom: 24px; right: 24px; background: #111; color: #fff; padding: 14px 20px; border-radius: 12px; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); animation: slideIn 0.3s ease forwards; z-index: 1000; }
+        @keyframes slideIn { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
+    </style>
+</head>
+<body>
+
+<div class="auth-container">
+    <div class="logo">HIEP<span>SHOES</span></div>
+    <h2>Welcome Back</h2>
+    <p class="subtitle">Sign in to your account to continue shopping.</p>
+    
+    <form id="loginForm">
+        <div class="input-group">
+            <label>Email Address</label>
+            <input type="email" id="loginEmail" placeholder="name@example.com" required>
+        </div>
+        <div class="input-group">
+            <label>Password</label>
+            <input type="password" id="loginPass" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn-submit">Sign In</button>
+    </form>
+
+    <div class="auth-link">
+        Don't have an account? <a href="register.html">Create Account</a>
+    </div>
+    <div class="auth-link" style="margin-top: 8px; display: flex; justify-content: center; gap: 16px;">
+        <a href="index.html"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>
+        <a href="contact.html"><i class="fa-regular fa-envelope"></i> Contact</a>
+    </div>
+</div>
+
+<div id="toastContainer"></div>
+
+<script>
+    const ADMIN_USER = {
+        fullname: "Admin HIEP SHOES",
+        email: "admin@hiepshoes.com",
+        password: "admin123",
+        phone: "0900000000",
+        address: "Hanoi, Vietnam",
+        role: "admin"
+    };
+
+    function showToast(message, icon = "fa-circle-check") {
+        const container = document.getElementById("toastContainer");
+        const t = document.createElement("div");
+        t.className = "toast";
+        t.innerHTML = `<i class="fa-solid ${icon}"></i> <span>${message}</span>`;
+        container.appendChild(t);
+        setTimeout(() => t.remove(), 2500);
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const email = document.getElementById("loginEmail").value.trim();
+        const pass = document.getElementById("loginPass").value.trim();
+
+        let users = JSON.parse(localStorage.getItem("hiep_users")) || [];
+        if (!users.some(u => u.email === ADMIN_USER.email)) {
+            users.push(ADMIN_USER);
+            localStorage.setItem("hiep_users", JSON.stringify(users));
+        }
+
+        const found = users.find(u => u.email === email && u.password === pass);
+
+        if (found) {
+            const sessionUser = { ...found, role: found.role || "user" };
+            localStorage.setItem("hiep_current_user", JSON.stringify(sessionUser));
+            showToast(`Welcome back, ${sessionUser.fullname}!`, "fa-circle-check");
+            setTimeout(() => {
+                window.location.href = sessionUser.role === "admin" ? "admin.html" : "index.html";
+            }, 1000);
+        } else {
+            showToast("Invalid email or password.", "fa-circle-exclamation");
+        }
+    });
+</script>
+</body>
+</html>
