@@ -34,15 +34,15 @@
     <div class="logo">HIEP<span>SHOES</span></div>
     <h2>Welcome Back</h2>
     <p class="subtitle">Sign in to your account to continue shopping.</p>
-    
-    <form id="loginForm">
+
+    <form id="loginForm" novalidate>
         <div class="input-group">
-            <label>Email Address</label>
-            <input type="email" id="loginEmail" placeholder="name@example.com" required>
+            <label for="loginEmail">Email Address</label>
+            <input type="email" id="loginEmail" placeholder="name@gmail.com">
         </div>
         <div class="input-group">
-            <label>Password</label>
-            <input type="password" id="loginPass" placeholder="••••••••" required>
+            <label for="loginPass">Password</label>
+            <input type="password" id="loginPass" placeholder="••••••••">
         </div>
         <button type="submit" class="btn-submit">Sign In</button>
     </form>
@@ -68,6 +68,10 @@
         role: "admin"
     };
 
+    function isValidEmail(email) {
+        return /^[a-zA-Z0-9._%+-]+@gmail\.com$/i.test(email.trim());
+    }
+
     function showToast(message, icon = "fa-circle-check") {
         const container = document.getElementById("toastContainer");
         const t = document.createElement("div");
@@ -81,6 +85,16 @@
         e.preventDefault();
         const email = document.getElementById("loginEmail").value.trim();
         const pass = document.getElementById("loginPass").value.trim();
+
+        if (!email || !pass) {
+            showToast("Please enter both email and password.", "fa-circle-exclamation");
+            return;
+        }
+
+        if (!isValidEmail(email)) {
+            showToast("Please enter a valid email address.", "fa-circle-exclamation");
+            return;
+        }
 
         let users = JSON.parse(localStorage.getItem("hiep_users")) || [];
         if (!users.some(u => u.email === ADMIN_USER.email)) {

@@ -33,20 +33,24 @@
 <div class="auth-container">
     <div class="logo">HIEP<span>SHOES</span></div>
     <h2>Join HIEP SHOES</h2>
-    <p class="subtitle">Create an account for exclusive drops & rewards.</p>
-    
-    <form id="registerForm">
+    <p class="subtitle">Create an account for exclusive drops &amp; rewards.</p>
+
+    <form id="registerForm" novalidate>
         <div class="input-group">
-            <label>Full Name</label>
-            <input type="text" id="regName" placeholder="Nguyen Van A" required>
+            <label for="regName">Full Name</label>
+            <input type="text" id="regName" placeholder="Nguyen Van A">
         </div>
         <div class="input-group">
-            <label>Email Address</label>
-            <input type="email" id="regEmail" placeholder="name@example.com" required>
+            <label for="regEmail">Email Address</label>
+            <input type="email" id="regEmail" placeholder="name@gmail.com">
         </div>
         <div class="input-group">
-            <label>Password (min. 6 chars)</label>
-            <input type="password" id="regPass" placeholder="••••••••" required>
+            <label for="regPass">Password (min. 8 chars)</label>
+            <input type="password" id="regPass" placeholder="••••••••">
+        </div>
+        <div class="input-group">
+            <label for="regConfirmPass">Confirm Password</label>
+            <input type="password" id="regConfirmPass" placeholder="••••••••">
         </div>
         <button type="submit" class="btn-submit">Create Account</button>
     </form>
@@ -62,6 +66,10 @@
 <div id="toastContainer"></div>
 
 <script>
+    function isValidEmail(email) {
+        return /^[a-zA-Z0-9._%+-]+@gmail\.com$/i.test(email.trim());
+    }
+
     function showToast(message, icon = "fa-circle-check") {
         const container = document.getElementById("toastContainer");
         const t = document.createElement("div");
@@ -76,9 +84,25 @@
         const name = document.getElementById("regName").value.trim();
         const email = document.getElementById("regEmail").value.trim();
         const pass = document.getElementById("regPass").value.trim();
+        const confirmPass = document.getElementById("regConfirmPass").value.trim();
 
-        if (pass.length < 6) {
-            showToast("Password must be at least 6 characters.", "fa-circle-exclamation");
+        if (!name || !email || !pass || !confirmPass) {
+            showToast("Please fill in all required fields.", "fa-circle-exclamation");
+            return;
+        }
+
+        if (!isValidEmail(email)) {
+            showToast("Please enter a valid email address.", "fa-circle-exclamation");
+            return;
+        }
+
+        if (pass.length < 8) {
+            showToast("Password must be at least 8 characters.", "fa-circle-exclamation");
+            return;
+        }
+
+        if (pass !== confirmPass) {
+            showToast("Confirm password does not match password.", "fa-circle-exclamation");
             return;
         }
 
